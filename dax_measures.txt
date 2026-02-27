@@ -1,0 +1,78 @@
+Date Table = 
+ADDCOLUMNS(
+    CALENDAR(
+        MIN(Orders[OrderDate]),
+        MAX(Orders[OrderDate])
+    ),
+    "Year", YEAR([Date]),
+    "Month Number", MONTH([Date]),
+    "Month Name", FORMAT([Date], "MMM"),
+    "Month Year", FORMAT([Date], "MMM YYYY"),
+    "Quarter", "Q" & FORMAT([Date], "Q"),
+    "YearMonth", FORMAT([Date], "YYYY-MM")
+)
+
+Avg Defect Rate = 
+AVERAGE(Orders[Defect Rate])
+
+Avg Delivery Days = AVERAGE(Shipments[DeliveryDays])
+
+Avg Lead Time = 
+AVERAGE(Shipments[DeliveryDays])
+
+Cost per Unit = 
+DIVIDE(
+    [Total Shipping Cost],
+    [Total Ordered Quantity]
+)
+
+Defect Rate = RANDBETWEEN(1,5)
+
+OTIF Target = 0.95
+
+Product Rank = 
+RANKX(
+    ALL(products[ProductName]),
+    [Total Revenue],
+    ,
+    DESC
+)
+
+Production Efficiency % = 
+DIVIDE([Total Production Volume],[Total Target Volume])
+
+Profit Margin % = 
+DIVIDE([Total Profit], [Total Revenue])
+
+Shipping Cost per Order = 
+DIVIDE([Total Shipping Cost], [Total Orders])
+
+Supplier OTIF % = 
+AVERAGE(Shipments[On Time])
+
+Supply Gap = 
+[Total Supply] - [Total Ordered Quantity]
+
+Total Manufacturing Cost = 
+SUM(Orders[Manufacturing Cost])
+
+Total Ordered Quantity = 
+SUM(Orders[Quantity])
+
+Total Orders = DISTINCTCOUNT(Orders[OrderID])
+
+Total Production Volume = SUM(Orders[Production Volume])
+
+Total Profit = [Total Revenue] * 0.30
+
+Total Revenue = SUM(Orders[TotalAmount])
+
+Total Shipments = 
+COUNT(Shipments[ShipmentID])
+
+Total Shipping Cost = SUM(Shipments[ShippingCost])
+
+Total Supply = 
+COUNT(Shipments[ShipmentID])
+
+Total Target Volume = SUM(Orders[Target Volume])
